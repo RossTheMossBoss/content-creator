@@ -1,0 +1,63 @@
+{
+  "title": "Neon Afternoon",
+  "bpm": 112,
+  "sections": {
+    "intro": {"bars": 4},
+    "verse": {"bars": 4},
+    "chorus": {"bars": 8}
+  },
+  "structure": ["intro", "verse", "chorus"],
+  "tracks": [
+    {
+      "name": "Pad",
+      "instrument": "subtractive_synth",
+      "params": {"osc1_wave": 0, "osc2_wave": 0, "osc2_detune": 12, "cutoff": 1400, "resonance": 10, "amp_attack": 500, "amp_release": 1500, "filter_env_amount": 10, "level": -12},
+      "inserts": [{"plugin": "chorus", "params": {"mix": 40}}, {"plugin": "plate_reverb", "params": {"mix": 40, "decay": 3.5}}],
+      "volume_db": -6,
+      "patterns": {"prog": {"bars": 4, "notes": [["C@3", 0, 4, 75], ["G/B@3", 4, 4, 75], ["Am7@3", 8, 4, 75], ["Fmaj7@3", 12, 4, 75]]}},
+      "play": {"*": "prog"}
+    },
+    {
+      "name": "Bass",
+      "instrument": "subtractive_synth",
+      "params": {"osc1_wave": 0, "osc2_wave": 1, "osc2_detune": 0, "cutoff": 550, "resonance": 45, "filter_env_amount": 55, "filter_decay": 180, "amp_release": 100, "level": -6},
+      "inserts": [{"plugin": "saturator", "params": {"drive": 6}}],
+      "volume_db": -3,
+      "patterns": {"eighths": {"bars": 4, "notes": [
+        ["C2", 0, 0.5], ["C2", 0.5, 0.5], ["C3", 1, 0.5], ["C2", 1.5, 0.5], ["C2", 2, 0.5], ["C2", 2.5, 0.5], ["C3", 3, 0.5], ["C2", 3.5, 0.5],
+        ["B1", 4, 0.5], ["B1", 4.5, 0.5], ["B2", 5, 0.5], ["B1", 5.5, 0.5], ["B1", 6, 0.5], ["B1", 6.5, 0.5], ["B2", 7, 0.5], ["B1", 7.5, 0.5],
+        ["A1", 8, 0.5], ["A1", 8.5, 0.5], ["A2", 9, 0.5], ["A1", 9.5, 0.5], ["A1", 10, 0.5], ["A1", 10.5, 0.5], ["A2", 11, 0.5], ["A1", 11.5, 0.5],
+        ["F1", 12, 0.5], ["F1", 12.5, 0.5], ["F2", 13, 0.5], ["F1", 13.5, 0.5], ["G1", 14, 0.5], ["G1", 14.5, 0.5], ["G2", 15, 0.5], ["G1", 15.5, 0.5]]}},
+      "play": {"verse": "eighths", "chorus": "eighths"}
+    },
+    {
+      "name": "Drums",
+      "instrument": "drum_synth",
+      "params": {"kick_decay": 420, "snare_snappy": 70, "hat_decay": 40},
+      "inserts": [{"plugin": "compressor", "params": {"threshold": -16, "ratio": 3, "attack": 15}}],
+      "volume_db": -1,
+      "patterns": {
+        "hats": {"bars": 1, "notes": [["hat", 0, 0.25, 60], ["hat", 0.5, 0.25, 75], ["hat", 1, 0.25, 60], ["hat", 1.5, 0.25, 75], ["hat", 2, 0.25, 60], ["hat", 2.5, 0.25, 75], ["hat", 3, 0.25, 60], ["hat", 3.5, 0.25, 75]]},
+        "beat": {"bars": 1, "notes": [["kick", 0, 0.5, 115], ["snare", 1, 0.5, 105], ["clap", 1, 0.5, 70], ["kick", 2, 0.5, 110], ["kick", 2.5, 0.5, 80], ["snare", 3, 0.5, 105], ["clap", 3, 0.5, 70],
+          ["hat", 0.5, 0.25, 70], ["hat", 1.5, 0.25, 70], ["openhat", 2.5, 0.5, 60], ["hat", 3.5, 0.25, 70]]},
+        "crashbeat": {"bars": 1, "notes": [["crash", 0, 2, 100], ["kick", 0, 0.5, 115], ["snare", 1, 0.5, 105], ["kick", 2, 0.5, 110], ["snare", 3, 0.5, 105], ["hat", 0.5, 0.25, 70], ["hat", 1.5, 0.25, 70], ["hat", 2.5, 0.25, 70], ["hat", 3.5, 0.25, 70]]},
+        "fill": {"bars": 1, "notes": [["kick", 0, 0.5, 110], ["snare", 1, 0.5], ["tom_high", 2, 0.25, 100], ["tom_high", 2.25, 0.25, 90], ["tom_mid", 2.5, 0.25, 100], ["tom_mid", 2.75, 0.25, 90], ["tom_low", 3, 0.25, 110], ["snare", 3.25, 0.25, 90], ["snare", 3.5, 0.25, 100], ["snare", 3.75, 0.25, 115]]}
+      },
+      "play": {"intro": ["hats", "hats", "hats", "fill"], "verse": ["beat", "beat", "beat", "fill"], "chorus": ["crashbeat", "beat", "beat", "beat", "beat", "beat", "beat", "fill"]}
+    },
+    {
+      "name": "Lead",
+      "instrument": "subtractive_synth",
+      "params": {"osc1_wave": 0, "osc2_wave": 0, "osc2_detune": 9, "cutoff": 3500, "resonance": 20, "amp_attack": 5, "amp_release": 250, "glide": 20, "level": -10},
+      "inserts": [{"plugin": "mod_delay", "params": {"time": 402, "feedback": 30, "mix": 20}}, {"plugin": "plate_reverb", "params": {"mix": 20}}],
+      "volume_db": -5,
+      "patterns": {"hook": {"bars": 4, "notes": [
+        ["E5", 0, 0.5], ["G5", 0.5, 0.5], ["E5", 1, 0.5], ["D5", 1.5, 0.5], ["C5", 2, 1.5],
+        ["D5", 4, 0.5], ["E5", 4.5, 0.5], ["D5", 5, 0.5], ["B4", 5.5, 0.5], ["G4", 6, 1.5],
+        ["C5", 8, 0.5], ["E5", 8.5, 0.5], ["A5", 9, 1], ["G5", 10, 0.5], ["E5", 10.5, 1],
+        ["F5", 12, 0.5], ["E5", 12.5, 0.5], ["D5", 13, 0.5], ["C5", 13.5, 0.5], ["D5", 14, 2]]}},
+      "play": {"chorus": "hook"}
+    },
+    {"name": "Voice", "kind": "audio", "file": "vo/Narration 1.wav", "bar": 5}
+  ]
+}

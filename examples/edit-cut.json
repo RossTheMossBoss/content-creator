@@ -1,0 +1,22 @@
+{
+  "name": "edit-cut",
+  "size": [1080, 1920],
+  "fps": 30,
+  "text_color": "#FFFFFF",
+  "stroke_color": "#111111",
+  "music": {"src": "media/song.wav", "bpm": 110, "first_beat": 0, "fade_out": 1.0},
+  "clips": [
+    {"src": "media/clip-1.mp4", "from": 0.5, "beats": 4, "move": "push-in", "move_amt": 6},
+    {"src": "media/photo-1.jpg", "beats": 2, "in": "whip-left", "move": "pan-right", "move_amt": 6},
+    {"src": "media/clip-2.mp4", "from": 0, "beats": 4, "speed": 1.5, "in": "zoom", "punch": "beats"},
+    {"src": "media/photo-2.jpg", "beats": 2, "in": "flash"},
+    {"src": "media/clip-1.mp4", "from": 1, "beats": 4, "in": "dissolve", "fy": 0.45},
+    {"src": "media/photo-1.jpg", "beats": 8, "in": "iris", "move": "pull-out"}
+  ],
+  "texts": [
+    {"text": "Saturday, 6 am.", "at": 0.15, "dur": 2.0, "kind": "caption", "y": 300, "size": 86},
+    {"text": "CRUNCH.", "at": 3.4, "dur": 1.6, "kind": "sfx", "x": 700, "y": 520, "size": 130},
+    {"text": "Still warm at seven.", "at": 7.7, "dur": 2.3, "kind": "caption", "y": 300, "emphasis": ["warm"], "size": 86},
+    {"text": "Your name here", "at": 11.2, "dur": 2.6, "kind": "title", "y": 260, "size": 110, "anim": "slide"}
+  ]
+}

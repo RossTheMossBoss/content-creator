@@ -1,0 +1,47 @@
+{
+  "title": "Night Bus",
+  "bpm": 84,
+  "sections": {
+    "intro": {"bars": 2},
+    "verse": {"bars": 4},
+    "outro": {"bars": 2}
+  },
+  "structure": ["intro", "verse", "outro"],
+  "tracks": [
+    {
+      "name": "Keys",
+      "instrument": "subtractive_synth",
+      "params": {"osc1_wave": 3, "osc2_wave": 2, "osc2_detune": 5, "cutoff": 1800, "resonance": 10, "amp_attack": 30, "amp_release": 900, "level": -10},
+      "inserts": [{"plugin": "chorus", "params": {"mix": 35}}, {"plugin": "plate_reverb", "params": {"mix": 35, "decay": 3}}],
+      "volume_db": -4,
+      "patterns": {
+        "prog": {"bars": 4, "notes": [["Am7@3", 0, 4, 70], ["Dm7@3", 4, 4, 70], ["Gmaj7@3", 8, 4, 70], ["Cmaj7@3", 12, 4, 70]]}
+      },
+      "play": {"*": "prog"}
+    },
+    {
+      "name": "Bass",
+      "instrument": "subtractive_synth",
+      "params": {"osc1_wave": 2, "osc2_wave": 3, "osc2_semitones": 12, "osc_mix": 20, "cutoff": 700, "amp_release": 120, "level": -6},
+      "volume_db": -3,
+      "patterns": {
+        "line": {"bars": 4, "notes": [["A1", 0, 1.5], ["A1", 2.5, 1], ["D2", 4, 1.5], ["D2", 6.5, 1], ["G1", 8, 1.5], ["G1", 10.5, 1], ["C2", 12, 1.5], ["E2", 14.5, 1]]}
+      },
+      "play": {"verse": "line", "outro": "line"}
+    },
+    {
+      "name": "Drums",
+      "instrument": "drum_synth",
+      "params": {"kick_decay": 380, "snare_snappy": 40, "hat_decay": 45},
+      "inserts": [{"plugin": "lofi", "params": {"bits": 12, "sample_rate": 22050, "mix": 40}}],
+      "volume_db": -2,
+      "patterns": {
+        "beat": {"bars": 1, "notes": [
+          ["kick", 0, 0.5, 110], ["kick", 1.75, 0.25, 85], ["snare", 1, 0.5, 100], ["kick", 2.5, 0.5, 100], ["snare", 3, 0.5, 100],
+          ["hat", 0, 0.25, 70], ["hat", 0.5, 0.25, 50], ["hat", 1, 0.25, 70], ["hat", 1.5, 0.25, 50],
+          ["hat", 2, 0.25, 70], ["hat", 2.5, 0.25, 50], ["hat", 3, 0.25, 70], ["openhat", 3.5, 0.5, 55]]}
+      },
+      "play": {"verse": "beat"}
+    }
+  ]
+}

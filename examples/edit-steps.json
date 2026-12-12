@@ -1,0 +1,9 @@
+[
+  {"id": "file.newSequence", "params": {"name": "Main", "width": 1280, "height": 720, "fps": 30}},
+  {"id": "file.import", "params": {"paths": ["title.mp4", "av.mp4", "night-bus.wav"]}, "as": "media"},
+  {"id": "timeline.place", "params": {"item": "$media.items[0]", "track": "V1", "seconds": 0, "insert": false, "audio": false}, "as": "c1"},
+  {"id": "timeline.place", "params": {"item": "$media.items[1]", "track": "V1", "seconds": 5, "insert": false, "audio": false}, "as": "c2"},
+  {"id": "sequence.applyVideoTransition", "params": {"clip": "$c2.clips[0]", "effect": "cross_dissolve", "frames": 15, "edge": "in", "align": "center"}},
+  {"id": "timeline.place", "params": {"item": "$media.items[2]", "track": "A1", "seconds": 0, "insert": false, "duration": {"seconds": 9.8}}},
+  {"id": "graphics.newText", "params": {"text": "Made with ArtCraft", "size": 60, "seconds": 3, "time": 762048000000, "position": [420, 650]}}
+]

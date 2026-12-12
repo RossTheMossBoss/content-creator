@@ -1,0 +1,4 @@
+[
+  {"id": "file.newSequence", "params": {"name": "VO", "width": 1920, "height": 1080, "fps": 30}},
+  {"id": "tts.create", "params": {"text": "This song was made by Claude, with ArtCraft.", "voice": "basic-male", "pace": 0.95, "track": "A1", "dir": "vo"}, "as": "vo"}
+]
