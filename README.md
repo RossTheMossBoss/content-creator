@@ -30,8 +30,35 @@ The third request already follows what you said in the second.
 
 To see what is installed, run `python -I apps.py` in the `scripts` folder.
 
-It needs Claude Code on your own computer, because it runs these apps. It was tested on Windows 11. Mac and Linux are
-untested.
+It needs Claude Code on your own computer, because it runs these apps. It was tested on Windows 11. On Mac
+and Linux only the scripts' own tests have been run, not the creative apps.
+
+## What it costs, and selling what you make
+
+Checked on 13 December 2026 in each project's own licence or website. Terms can change, so follow the links before you
+rely on them.
+
+| What | Cost | Licence | Paid work allowed? |
+|---|---|---|---|
+| This skill | free | MIT | yes |
+| [EffectCraft](https://github.com/storytold/effectcraft), [SoundCraft](https://github.com/storytold/soundcraft), [FilmCraft](https://github.com/storytold/filmcraft), [PhotoCraft](https://github.com/storytold/photocraft) | free | MIT or Apache-2.0, your choice | yes |
+| [Blender](https://www.blender.org/about/license/) | free | GNU GPL | yes |
+| [Kokoro voices](https://huggingface.co/hexgrad/Kokoro-82M) in FilmCraft (optional) | free | Apache-2.0 | yes |
+| Python packages | free | BSD, MIT-style and Apache-2.0; the FFmpeg program inside `imageio-ffmpeg` is GPL | yes |
+| Claude Code | **paid**: not in Claude's free plan | [plans and prices](https://claude.com/pricing) | see Anthropic's terms |
+
+- **You don't need an ArtCraft subscription.** Their [paid plans](https://getartcraft.com/pricing) buy credits for AI-generated
+  images and video, and the skill works without them. If you connect a paid generator yourself, Claude is told to ask before
+  the first paid generation of a job.
+- **These licences cover the programs, not what you put into them.** For anything you sell or advertise with, you need the
+  rights to the music, photos, clips, 3D models, logos and fonts you add, and permission from the people shown.
+- **Fonts have their own licence.** Microsoft [allows](https://learn.microsoft.com/en-us/typography/fonts/font-faq) selling what
+  you make with the fonts that come with Windows, unless the program you used is licensed only for home, student or
+  non-commercial use. Don't share the font files themselves.
+- **The ArtCraft name and logos are trademarks**, not open source. Don't use them as if they were yours.
+- **The ArtCraft apps are young** and come without a warranty. Keep copies of your originals.
+
+This is a summary, not legal advice.
 
 ## How it learns
 
@@ -65,4 +92,5 @@ makes a real song, video and 3D model with the apps you have installed.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). It covers this skill, not the apps it uses, which have their own terms.
+MIT, see [LICENSE](LICENSE). It covers this skill. The apps have their own licences: see
+[what it costs](#what-it-costs-and-selling-what-you-make).
