@@ -28,7 +28,11 @@ The third request already follows what you said in the second.
 
 4. Start a new Claude Code session and ask for something, or type `/content-creator`.
 
-To see what is installed, run `python -I apps.py` in the `scripts` folder.
+To see your version of the skill and what is installed, run `python -I apps.py` in the `scripts` folder.
+
+**To update**, delete the old `content-creator` folder from your skills folder and put the new one in its place. What it
+learned about you is kept somewhere else, so you don't lose it. If you changed files inside the folder yourself, copy them
+first. [What's new](CHANGELOG.md) lists the changes.
 
 It needs Claude Code on your own computer, because it runs these apps. It was tested on Windows 11. On Mac
 and Linux only the scripts' own tests have been run, not the creative apps.

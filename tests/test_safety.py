@@ -82,6 +82,15 @@ class Notes(unittest.TestCase):
 
 
 class SharedFiles(unittest.TestCase):
+    def test_version(self):
+        s = open(os.path.join(helpers.ROOT, "CHANGELOG.md"), encoding="utf-8").read()
+        heads = re.findall(r"(?m)^## (.*)$", s)
+        for h in heads:
+            self.assertRegex(h, r"^\d+\.\d+\.\d+ \(\d{1,2} [A-Z][a-z]+ \d{4}\)$")
+        nums = [tuple(map(int, h.split()[0].split("."))) for h in heads]
+        self.assertEqual(nums, sorted(set(nums), reverse=True), "newest version first, each one once")
+        self.assertEqual(apps.version(), heads[0].split()[0])
+
     def test_skill_header(self):
         s = open(os.path.join(helpers.ROOT, "SKILL.md"), encoding="utf-8").read()
         head = re.match(r"---\n(.*?)\n---\n", s, re.S)[1]

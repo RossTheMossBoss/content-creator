@@ -1,6 +1,6 @@
 """apps.py: find the creative apps on this computer, and check that the skill can run.
 
-    python -I apps.py            print what is installed, what is missing and what still works
+    python -I apps.py            print the skill's version, what is installed, what is missing and what still works
     python -I apps.py --json     the same, as JSON
 
 From other scripts: apps.find("effectcraft") -> path, or exits with a clear message.
@@ -62,6 +62,15 @@ def find(app):
     return p
 
 
+def version():
+    """The skill's own version: the newest one in CHANGELOG.md, so the number is written in one place only."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "CHANGELOG.md"), encoding="utf-8") as f:
+            return re.search(r"(?m)^## (\d+\.\d+\.\d+)", f.read())[1]
+    except (OSError, TypeError):
+        return "unknown"
+
+
 def default_font(bold=True):
     """A font that exists on this computer, for when the user has no brand font yet."""
     names = (["C:/Windows/Fonts/arialbd.ttf", "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
@@ -81,8 +90,9 @@ def main():
     found = {a: locate(a) for a in APPS}
     missing = [pip for mod, pip in PACKAGES.items() if importlib.util.find_spec(mod) is None]
     if "--json" in sys.argv:
-        print(json.dumps({"apps": found, "missing_packages": missing}, indent=1))
+        print(json.dumps({"version": version(), "apps": found, "missing_packages": missing}, indent=1))
         return
+    print(f"content-creator {version()}")
     for a, (env, label, use, url) in APPS.items():
         print(f"  {'OK     ' if found[a] else 'MISSING'} {label:<12} {use}" + (f"\n          {found[a]}" if found[a] else f"\n          get it: {url}"))
     print("  OK      Python packages" if not missing else "  MISSING Python packages: python -m pip install " + " ".join(missing))
