@@ -1,0 +1,20 @@
+# Runs the tests on Windows, Mac and Linux after every change. The creative apps aren't there, so those tests are skipped.
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy opencv-python pillow imageio-ffmpeg
+      - run: python -I tests/run.py --fast -v

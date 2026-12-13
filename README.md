@@ -58,6 +58,11 @@ looks comes from studying [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opusc
 are CC BY-NC 4.0; no text is copied). The videos in `library/references` belong to their creators: the cards hold only
 measurements and notes.
 
+## Tests
+
+After changing a script, run `python -I tests/run.py --fast` (about 10 seconds, no apps needed). Without `--fast` it also
+makes a real song, video and 3D model with the apps you have installed.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). It covers this skill, not the apps it uses, which have their own terms.
