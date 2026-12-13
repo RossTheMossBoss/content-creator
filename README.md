@@ -11,6 +11,8 @@ The third request already follows what you said in the second.
 
 ## Install
 
+These steps are for Claude Code. For ChatGPT, read [this part](#with-chatgpt-or-codex-untested) too.
+
 1. Put the `content-creator` folder in your skills folder:
    - Windows: `C:\Users\<you>\.claude\skills\`
    - Mac or Linux: `~/.claude/skills/`
@@ -34,8 +36,27 @@ To see your version of the skill and what is installed, run `python -I apps.py` 
 learned about you is kept somewhere else, so you don't lose it. If you changed files inside the folder yourself, copy them
 first. [What's new](CHANGELOG.md) lists the changes.
 
-It needs Claude Code on your own computer, because it runs these apps. It was tested on Windows 11. On Mac
+It has to run on your own computer, because it uses these apps. It was tested with Claude Code on Windows 11. On Mac
 and Linux only the scripts' own tests have been run, not the creative apps.
+
+### With ChatGPT or Codex (untested)
+
+[OpenAI's skills](https://developers.openai.com/codex/skills) use the same folder format, so this skill should also work with
+Codex, in the ChatGPT desktop app, the command line or a code editor. **Nobody has made a video this way yet.** It doesn't
+work in ChatGPT on the web or on a phone, because those can't run the apps on your computer.
+
+1. Put the `content-creator` folder in `.agents/skills/` inside your user folder, instead of the folder in step 1 above:
+   - Windows: `C:\Users\<you>\.agents\skills\`
+   - Mac or Linux: `~/.agents/skills/`
+2. Install the Python packages and the apps, as in steps 2 and 3 above.
+3. Restart Codex. Type `$content-creator` and what you want. In the ChatGPT desktop app, type `@` and choose the skill.
+
+Codex [asks first](https://developers.openai.com/codex/agent-approvals-security) when something needs to save outside your
+project folder. The skill does that when it saves what it learned, in `.content-creator` in your user folder. Read each
+request and allow the ones you expect. There is no need to turn the protections off.
+
+If you use Claude Code and Codex on the same computer, both share that memory. To keep them apart, set the
+`CONTENT_CREATOR_HOME` environment variable to a different folder for one of them.
 
 ## What it costs, and selling what you make
 
@@ -50,6 +71,7 @@ rely on them.
 | [Kokoro voices](https://huggingface.co/hexgrad/Kokoro-82M) in FilmCraft (optional) | free | Apache-2.0 | yes |
 | Python packages | free | BSD, MIT-style and Apache-2.0; the FFmpeg program inside `imageio-ffmpeg` is GPL | yes |
 | Claude Code | **paid**: not in Claude's free plan | [plans and prices](https://claude.com/pricing) | see Anthropic's terms |
+| ChatGPT or Codex, if you use it instead (untested) | depends on your plan | [plans and prices](https://developers.openai.com/codex/pricing) | see OpenAI's terms |
 
 - **You don't need an ArtCraft subscription.** Their [paid plans](https://getartcraft.com/pricing) buy credits for AI-generated
   images and video, and the skill works without them. If you connect a paid generator yourself, Claude is told to ask before
@@ -75,8 +97,8 @@ This is a summary, not legal advice.
 ## Your privacy
 
 What it learns is saved in a folder on your computer, `.content-creator` in your home folder. It isn't inside the skill, so
-you can update or share the skill without sharing your memory. Claude reads it while it works for you, like any
-other file you use with Claude.
+you can update or share the skill without sharing your memory. Claude, or ChatGPT if
+you use that, reads it while it works for you, like any other file you use with it.
 
 Ask "what do you know about me?" to see it, or "forget that" to delete something.
 

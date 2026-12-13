@@ -5,6 +5,10 @@ The newest version comes first. To see which one you have, run `python -I apps.p
 In a number like 1.2.3, the last part goes up for fixes, the middle one for new features, and the first one when something
 you already use changes and you need to do something about it.
 
+## 1.0.1 (13 December 2026)
+
+- The README explains how to install the skill for ChatGPT and Codex. This is untested: it was only tried with Claude Code.
+
 ## 1.0.0 (13 December 2026)
 
 The first numbered version.
